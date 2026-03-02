@@ -1,0 +1,21 @@
+<html>
+    <head>
+        <title>Page 2</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <h1>Page 2</h1>
+        <nav>
+            <p>Go To: <a href="index.html">Home</a> | <a href="/page1.html">Page 1</a></p>
+        </nav>
+        <p> Total visits: <span id="hit-count">...</span> times.</p>
+
+        <script>
+            fetch('/hits/page2')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('hit-count').innerText = data.count;
+                })
+        </script>
+    </body>
+</html>

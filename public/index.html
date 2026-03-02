@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <title>Home</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <h1>Home</h1>
+        <nav>
+            <p>Go To: <a href="/page1.html">Page 1</a> | <a href="/page2.html">Page 2</a></p>
+        </nav>
+        <p> Total visits: <span id="hit-count"></span> times.</p>
+
+        <script>
+           fetch('/hits/index')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('hit-count').textContent = data.count;
+                })
+                .catch(error => console.error('Error fetching hit count:', error));
+        </script>
+    </body>
+</html>
